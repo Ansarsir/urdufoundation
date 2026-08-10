@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://ipapi.co https://formspree.io; script-src 'self' 'unsafe-inline'"/>
+  <meta name="referrer" content="strict-origin-when-cross-origin"/>
   <title>Urdu Foundation Program — Premium Online Urdu Classes for Kids</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet"/>
   <style>
@@ -462,7 +464,7 @@
     try {
       const res = await fetch('https://ipapi.co/json/');
       const data = await res.json();
-      countryCode = data.country_code || 'IN';
+      countryCode = /^[A-Z]{2}$/.test(data.country_code) ? data.country_code : 'IN';
       // Only update if not India (since India is already shown)
       const p = pricing[countryCode] || DEFAULT;
       applyPricing(p);
@@ -515,7 +517,7 @@
     <p class="hero-sub">Live, expert-led Urdu classes in small batches of 4–8 students. From Qaida to advanced reading — <strong style="color:var(--gold-light);">your child will read Urdu confidently in 60 days.</strong></p>
     <div class="hero-actions">
       <a href="#enroll" class="btn-primary">Claim Your Spot — Only 6 Left →</a>
-      <a href="https://wa.me/918802907960" target="_blank" class="btn-wa">WhatsApp Us</a>
+      <a href="https://wa.me/918802907960" target="_blank" rel="noopener noreferrer" class="btn-wa">WhatsApp Us</a>
     </div>
   </div>
   <div class="hero-right">
@@ -583,7 +585,7 @@
       <div class="course-pricing">
         <strong data-price="p1">&#8377;1,499</strong><span>/ month</span><span class="was" data-price="w1">&#8377;2,000</span><span style="background:#22c55e;color:white;font-size:0.65rem;font-weight:700;padding:0.2rem 0.5rem;border-radius:50px;margin-left:0.4rem;">25% OFF</span>
       </div>
-      <a id="enroll-p1" href="https://rzp.io/rzp/vCChADZE" target="_blank" style="display:block; text-align:center; margin-top:1.2rem; background:var(--purple); color:white; padding:0.75rem 1rem; border-radius:50px; text-decoration:none; font-weight:600; font-size:0.88rem; transition:all 0.2s;">Enroll Now →</a>
+      <a id="enroll-p1" href="https://rzp.io/rzp/vCChADZE" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; margin-top:1.2rem; background:var(--purple); color:white; padding:0.75rem 1rem; border-radius:50px; text-decoration:none; font-weight:600; font-size:0.88rem; transition:all 0.2s;">Enroll Now →</a>
     </div>
  
     <div class="course-card featured">
@@ -601,7 +603,7 @@
       <div class="course-pricing">
         <strong data-price="p2">&#8377;1,999</strong><span>/ month</span><span class="was" data-price="w2">&#8377;2,800</span><span style="background:#22c55e;color:white;font-size:0.65rem;font-weight:700;padding:0.2rem 0.5rem;border-radius:50px;margin-left:0.4rem;">29% OFF</span>
       </div>
-      <a id="enroll-p2" href="https://rzp.io/rzp/eHWNnai" target="_blank" style="display:block; text-align:center; margin-top:1.2rem; background:var(--gold); color:var(--black); padding:0.75rem 1rem; border-radius:50px; text-decoration:none; font-weight:600; font-size:0.88rem; transition:all 0.2s;">Enroll Now →</a>
+      <a id="enroll-p2" href="https://rzp.io/rzp/eHWNnai" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; margin-top:1.2rem; background:var(--gold); color:var(--black); padding:0.75rem 1rem; border-radius:50px; text-decoration:none; font-weight:600; font-size:0.88rem; transition:all 0.2s;">Enroll Now →</a>
     </div>
  
     <div class="course-card">
@@ -618,7 +620,7 @@
       <div class="course-pricing">
         <strong data-price="p3">&#8377;2,499</strong><span>/ month</span><span class="was" data-price="w3">&#8377;3,500</span><span style="background:#22c55e;color:white;font-size:0.65rem;font-weight:700;padding:0.2rem 0.5rem;border-radius:50px;margin-left:0.4rem;">29% OFF</span>
       </div>
-      <a id="enroll-p3" href="https://rzp.io/rzp/kRnPrp9" target="_blank" style="display:block; text-align:center; margin-top:1.2rem; background:var(--purple); color:white; padding:0.75rem 1rem; border-radius:50px; text-decoration:none; font-weight:600; font-size:0.88rem; transition:all 0.2s;">Enroll Now →</a>
+      <a id="enroll-p3" href="https://rzp.io/rzp/kRnPrp9" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; margin-top:1.2rem; background:var(--purple); color:white; padding:0.75rem 1rem; border-radius:50px; text-decoration:none; font-weight:600; font-size:0.88rem; transition:all 0.2s;">Enroll Now →</a>
     </div>
  
   </div>
@@ -675,11 +677,11 @@
       <p>We'll contact you on WhatsApp within 24 hours to confirm your slot.</p>
       <div id="enroll-form-wrap">
         <div class="form-row">
-          <div class="form-group"><label>PARENT'S NAME</label><input type="text" id="f-parent" placeholder="Your full name" /></div>
-          <div class="form-group"><label>WHATSAPP NUMBER</label><input type="tel" id="f-phone" placeholder="+91 XXXXX XXXXX" /></div>
+          <div class="form-group"><label>PARENT'S NAME</label><input type="text" id="f-parent" placeholder="Your full name" maxlength="80" autocomplete="name" /></div>
+          <div class="form-group"><label>WHATSAPP NUMBER</label><input type="tel" id="f-phone" placeholder="+91 XXXXX XXXXX" maxlength="20" autocomplete="tel" /></div>
         </div>
         <div class="form-row">
-          <div class="form-group"><label>CHILD'S NAME</label><input type="text" id="f-child" placeholder="Child's name" /></div>
+          <div class="form-group"><label>CHILD'S NAME</label><input type="text" id="f-child" placeholder="Child's name" maxlength="80" /></div>
           <div class="form-group"><label>CHILD'S AGE</label><input type="number" id="f-age" placeholder="e.g. 9" min="6" max="16" /></div>
         </div>
         <div class="form-group">
@@ -692,25 +694,48 @@
             <option>Not sure — help me choose</option>
           </select>
         </div>
-        <div class="form-group"><label>ANY QUESTIONS? (OPTIONAL)</label><textarea id="f-msg" rows="2" placeholder="e.g. My child knows some Urdu already..."></textarea></div>
+        <div class="form-group"><label>ANY QUESTIONS? (OPTIONAL)</label><textarea id="f-msg" rows="2" maxlength="1000" placeholder="e.g. My child knows some Urdu already..."></textarea></div>
         <button class="submit-btn" onclick="submitToGoogleForm()">Book My Free Demo Class →</button>
-        <div class="wa-direct">Or message directly on <a href="https://wa.me/918802907960" target="_blank">WhatsApp +91 88029 07960</a></div>
+        <div class="wa-direct">Or message directly on <a href="https://wa.me/918802907960" target="_blank" rel="noopener noreferrer">WhatsApp +91 88029 07960</a></div>
       </div>
     </div>
   </div>
 </section>
  
 <script>
+const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M}'.\- ]{1,79}$/u;
+const PHONE_RE = /^\+?[0-9][0-9 ()\-]{6,19}$/;
+
+function readField(id, maxLength) {
+  return document.getElementById(id).value.trim().slice(0, maxLength);
+}
+
 async function submitToGoogleForm() {
-  const parent = document.getElementById('f-parent').value;
-  const phone = document.getElementById('f-phone').value;
-  const child = document.getElementById('f-child').value;
-  const age = document.getElementById('f-age').value;
-  const course = document.getElementById('f-course').value;
-  const msg = document.getElementById('f-msg').value;
+  const parent = readField('f-parent', 80);
+  const phone = readField('f-phone', 20);
+  const child = readField('f-child', 80);
+  const age = readField('f-age', 3);
+  const course = readField('f-course', 120);
+  const msg = readField('f-msg', 1000);
  
   if (!parent || !phone || !child || !age || !course) {
     alert('Please fill in all required fields!');
+    return;
+  }
+ 
+  if (!NAME_RE.test(parent) || !NAME_RE.test(child)) {
+    alert('Please enter a valid name (letters, spaces, hyphens and apostrophes only).');
+    return;
+  }
+ 
+  if (!PHONE_RE.test(phone)) {
+    alert('Please enter a valid WhatsApp number, e.g. +91 88029 07960');
+    return;
+  }
+ 
+  const ageNum = Number(age);
+  if (!Number.isInteger(ageNum) || ageNum < 6 || ageNum > 16) {
+    alert("Please enter the child's age between 6 and 16.");
     return;
   }
  
@@ -740,7 +765,7 @@ async function submitToGoogleForm() {
           <p style="color:var(--muted); font-size:0.95rem; line-height:1.7; margin-bottom:1.5rem;">
             We have received your request. We will contact you on WhatsApp within <strong style="color:var(--purple-light);">24 hours</strong> to confirm your free demo slot.
           </p>
-          <a href="https://wa.me/918802907960" target="_blank" style="display:inline-flex; align-items:center; gap:0.5rem; background:#25d366; color:white; padding:0.9rem 2rem; border-radius:50px; text-decoration:none; font-weight:600;">
+          <a href="https://wa.me/918802907960" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:0.5rem; background:#25d366; color:white; padding:0.9rem 2rem; border-radius:50px; text-decoration:none; font-weight:600;">
             💬 Message us on WhatsApp
           </a>
         </div>
@@ -947,7 +972,7 @@ async function submitToGoogleForm() {
 </footer>
  
 <!-- WHATSAPP FLOATING BUTTON -->
-<a href="https://wa.me/918802907960" target="_blank" id="wa-float"
+<a href="https://wa.me/918802907960" target="_blank" rel="noopener noreferrer" id="wa-float"
    style="position:fixed; bottom:28px; right:28px; z-index:9999;
           width:60px; height:60px; border-radius:50%;
           background:#25d366; display:flex; align-items:center; justify-content:center;
@@ -991,7 +1016,7 @@ async function submitToGoogleForm() {
       Pay Securely →
     </button>
     <div id="popup-support" style="margin-top:1rem; font-size:0.75rem; color:var(--muted); text-align:center;">
-      Need help? <a href="https://wa.me/918802907960" target="_blank" style="color:#4ade80; text-decoration:none; font-weight:600;">WhatsApp us</a>
+      Need help? <a href="https://wa.me/918802907960" target="_blank" rel="noopener noreferrer" style="color:#4ade80; text-decoration:none; font-weight:600;">WhatsApp us</a>
     </div>
   </div>
 </div>
@@ -1110,7 +1135,7 @@ async function submitToGoogleForm() {
     fetch('https://ipapi.co/json/')
       .then(r => r.json())
       .then(d => {
-        userCountry = d.country_code || 'IN';
+        userCountry = /^[A-Z]{2}$/.test(d.country_code) ? d.country_code : 'IN';
         if (userCountry !== 'IN') {
           // Update payment links for international users
           const links = paymentLinks[userCountry] || paymentLinks['DEFAULT'];
@@ -1166,8 +1191,16 @@ async function submitToGoogleForm() {
     document.getElementById('pay-popup-overlay').classList.remove('show');
   }
 
+  const allowedPayLinks = new Set(
+    Object.values(paymentLinks).flatMap(links => Object.values(links))
+  );
+
   function proceedToPayment() {
-    window.open(currentPayLink, '_blank');
+    if (!allowedPayLinks.has(currentPayLink)) {
+      closePayPopup();
+      return;
+    }
+    window.open(currentPayLink, '_blank', 'noopener,noreferrer');
     closePayPopup();
   }
 
